@@ -12,15 +12,15 @@ public class DomaciAsistent {
     private List<IStreamingService> sluzby = new ArrayList<>();
     private Scanner scanner;
 
-    public DomaciAsistent(Scanner scanner){
+    public DomaciAsistent(Scanner scanner) {
         this.scanner = scanner;
         sluzby.add(new Netflix());
         sluzby.add(new Spotify());
+        sluzby.add(new Twitch());
     }
 
     /**
      * Přidá chytré zařízení do seznamu spravovaných zařízení.
-     *
      */
     public void pridejZarizeni() {
         System.out.println("Vyberte typ zařízení:");
@@ -51,7 +51,12 @@ public class DomaciAsistent {
      * Odebere chytré zařízení ze seznamu spravovaných zařízení.
      */
     public void odeberZarizeni() {
-
+        System.out.println("Jaké zařízení chceš odebrat?:");
+        for (ISmartDevice z : zarizeni) {
+            System.out.println(z.toString());
+        }
+        String nigget = scanner.nextLine();
+        zarizeni.removeIf(z -> z.getNazev().equals(nigget));
     }
 
     /**
@@ -64,7 +69,7 @@ public class DomaciAsistent {
         }
     }
 
-        /**
+    /**
      * Zapne všechna spravovaná chytrá zařízení.
      */
     public void zapniVse() {
@@ -77,6 +82,9 @@ public class DomaciAsistent {
      * Vypne všechna spravovaná chytrá zařízení.
      */
     public void vypniVse() {
+        for (ISmartDevice STACILO : zarizeni) {
+            STACILO.zapni();
+        }
     }
 
     /**
@@ -96,9 +104,15 @@ public class DomaciAsistent {
      */
     public void ovladaniTermostatu() {
         System.out.println("Zadejte název termostatu, který chcete ovládat:");
+        for (ISmartDevice a : zarizeni) {
+            if (a instanceof SmartThermostat) {
+                System.out.println(a.toString());
+            }
+
+        }
         String nazev = scanner.nextLine();
         for (ISmartDevice z : zarizeni) {
-            if ((z instanceof SmartThermostat) && (z.stav().equals(nazev))) {
+            if ((z instanceof SmartThermostat) && (((SmartThermostat) z).getNazev().equals(nazev))) {
                 System.out.print("Zadejte novou teplotu: ");
                 double teplota = scanner.nextDouble();
                 scanner.nextLine();
@@ -109,5 +123,99 @@ public class DomaciAsistent {
         System.out.println("Termostat s názvem " + nazev + " nebyl nalezen.");
     }
 
+    public void vypisZapnute() {
+        System.out.println("zařízení, která jsou zapnutá:");
+        for (ISmartDevice z : zarizeni) {
+            if (z.isZapnuto() == true) {
+                System.out.println(z.toString());
+            }
+        }
+        for (IStreamingService s : sluzby) {
+            if (s.prehrava() == true) {
+                if (s instanceof Netflix) {
+                    System.out.println("Netflix je zapnutý");
+                } else if (s instanceof Spotify) {
+                    System.out.println("Spotify je zapnutý");
+                } else if (s instanceof Twitch) {
+                    System.out.println("Twitch je zapnutý");
+                }
+            }
+        }
+    }
+
+    public void changeNazev() {
+        System.out.println("Jaké zařízení chceš Změnit?:");
+        for (ISmartDevice z : zarizeni) {
+            System.out.println(z.toString());
+        }
+        String nigget = scanner.nextLine();
+        System.out.println("Jak chceš aby se nově jmenovalo?");
+        String latex = scanner.nextLine();
+        for (ISmartDevice z : zarizeni) {
+            if (z.getNazev().equals(nigget)) {
+                z.setNazev(latex);
+            }
+        }
+
+
+    }
+
+    public void statistika() {
+        int pocet = 0;
+        for (ISmartDevice z : zarizeni) {
+            pocet = pocet + z.getSpusteni();
+        }
+        System.out.println("celkový počet spuštení pro zařízení je: " + pocet);
+
+
+        int pocetS = 0;
+        for (IStreamingService s : sluzby) {
+            pocetS = pocetS + s.getSpusteni();
+        }
+        System.out.println("celkový počet spuštení pro služby je: " + pocetS);
+
+        int nejvicSpusteni = 0;
+        ISmartDevice nejvicSpusteniZ = null;
+        for (ISmartDevice z : zarizeni) {
+            if (nejvicSpusteniZ == null || z.getSpusteni() > nejvicSpusteniZ.getSpusteni()) {
+                nejvicSpusteniZ = z;
+            }
+        }
+
+        IStreamingService nejviceSpusteniS = null;
+        for (IStreamingService s : sluzby) {
+            if (nejviceSpusteniS == null || s.getSpusteni() > nejviceSpusteniS.getSpusteni()) {
+                nejviceSpusteniS = s;
+            }
+        }
+        if ((nejviceSpusteniS.getSpusteni() > nejvicSpusteniZ.getSpusteni()) && (nejviceSpusteniS.getSpusteni() != nejvicSpusteniZ.getSpusteni())) {
+            System.out.println("Nejvíce spuštění má: " + nejviceSpusteniS.toString());
+        } else if ((nejvicSpusteniZ.getSpusteni() > nejviceSpusteniS.getSpusteni()) && (nejviceSpusteniS.getSpusteni() != nejvicSpusteniZ.getSpusteni())) {
+            System.out.print("Nejvíce spuštění má ");
+            for (IStreamingService s : sluzby) {
+                if (s.prehrava() == true) {
+                    if (s instanceof Netflix) {
+                        System.out.println("Netflix ");
+                    } else if (s instanceof Spotify) {
+                        System.out.println("Spotify");
+                    } else if (s instanceof Twitch) {
+                        System.out.println("Twitch");
+                    }
+                }
+            }
+        } else {
+            System.out.println("Obě hodnoty jsou stejný :3");
+        }
+
+
+    }
+
+
 }
+
+
+
+
+
+
 

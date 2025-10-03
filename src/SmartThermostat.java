@@ -7,6 +7,7 @@ class SmartThermostat implements ISmartDevice {
     private String nazev;
     private boolean zapnuto;
     private double teplota;
+    private int pocet;
 
     /**
      * Vytvoří nový chytrý termostat s daným názvem a počáteční teplotou.
@@ -27,6 +28,7 @@ class SmartThermostat implements ISmartDevice {
     public void zapni() {
         zapnuto = true;
         System.out.println(nazev + " je zapnutý, teplota nastavena na " + teplota + "°C.");
+        pocet +=1;
     }
 
     /**
@@ -46,9 +48,9 @@ class SmartThermostat implements ISmartDevice {
     @Override
     public String stav() {
         if (zapnuto) {
-            return "zapnuto";
+            return "Zařízení "+ toString()+ " zapnuto";
         } else {
-            return "vypnuto";
+            return "Zařízení "+ toString() + " vypnuto";
         }
     }
 
@@ -62,4 +64,23 @@ class SmartThermostat implements ISmartDevice {
         System.out.println("Teplota nastavena na " + teplota + "°C.");
     }
 
+    public String toString(){
+        return nazev + ", S teplotou: " + teplota;
+    }
+
+    public String getNazev(){
+        return nazev;
+    }
+
+    public boolean isZapnuto() {
+        return zapnuto;
+    }
+
+
+    public void setNazev(String nazev) {
+        this.nazev = nazev;
+    }
+    public int getSpusteni(){
+        return pocet;
+    }
 }

@@ -2,9 +2,9 @@
  * Třída Spotify implementuje rozhraní IStreamingService a poskytuje
  * konkrétní implementace metod pro přehrávání, pauzu a zastavení obsahu.
  */
-class Spotify implements IStreamingService {
+public class Spotify implements IStreamingService {
     private boolean prehravani;
-
+    private int pocet;
     /**
      * Přehrává zadaný titul na Spotify.
      *
@@ -14,6 +14,7 @@ class Spotify implements IStreamingService {
     public void prehrat(String nazevTitulu) {
         prehravani = true;
         System.out.println("Přehrávání na Spotify: " + nazevTitulu);
+        pocet +=1;
     }
 
     /**
@@ -28,5 +29,13 @@ class Spotify implements IStreamingService {
     @Override
     public boolean prehrava() {
         return prehravani;
+    }
+
+    public boolean isPrehravani() {
+        return prehravani;
+    }
+
+    public int getSpusteni(){
+        return pocet;
     }
 }

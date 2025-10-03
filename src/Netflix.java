@@ -1,9 +1,11 @@
 public class Netflix implements IStreamingService {
     private boolean prehravani;
+    private int pocet =0;
     @Override
     public void prehrat(String nazevTitulu) {
         prehravani = true;
         System.out.println("Přehrávání na Netflixu: " + nazevTitulu);
+        pocet +=1;
     }
 
       @Override
@@ -15,6 +17,15 @@ public class Netflix implements IStreamingService {
     @Override
     public boolean prehrava() {
         return prehravani;
+    }
+
+
+    public boolean isPrehravani() {
+        return prehravani;
+    }
+
+    public int getSpusteni(){
+        return pocet;
     }
 }
 
